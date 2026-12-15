@@ -1,0 +1,17 @@
+[project]
+name = "mailroom"
+version = "0.1.0"
+description = "Command-line tool for sending Kettlebird Tea's Steep Club newsletter"
+readme = "README.md"
+authors = [
+    { name = "hirarashid567", email = "hirarashid567@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+mailroom = "mailroom:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
