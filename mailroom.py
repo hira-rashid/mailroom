@@ -22,7 +22,11 @@ def count_group(group):
 
 
 if len(sys.argv) > 1 and sys.argv[1] == "subscribers":
-    print("Total subscribers: " + str(count_all()))
-    print("tea-curious: " + str(count_group("tea-curious")))
-    print("gift-buyers: " + str(count_group("gift-buyers")))
-    print("daily-drinkers: " + str(count_group("daily-drinkers")))
+    if len(sys.argv) > 2:
+        group = sys.argv[2]
+        print(group + ": " + str(count_group(group)))
+    else:
+        print("Total subscribers: " + str(count_all()))
+        print("tea-curious: " + str(count_group("tea-curious")))
+        print("gift-buyers: " + str(count_group("gift-buyers")))
+        print("daily-drinkers: " + str(count_group("daily-drinkers")))

@@ -143,6 +143,21 @@ if "@" in line:
 
 If the condition is `False`, the block is skipped.
 
+### `else` — "otherwise, do this instead"
+`else` attaches a second block that runs **only when the `if` condition was
+`False`**. Exactly one of the two blocks runs — never both.
+
+```python
+if len(sys.argv) > 2:                # a group name was typed?
+    group = sys.argv[2]
+    print(group + ": " + str(count_group(group)))   # print just that group
+else:                                # otherwise (no group given)
+    print("Total subscribers: " + str(count_all())) # print everything
+```
+
+So `uv run mailroom.py subscribers gift-buyers` takes the `if` branch (prints one
+group), while `uv run mailroom.py subscribers` takes the `else` branch (prints all).
+
 ---
 
 ## 9. True / False and comparisons
