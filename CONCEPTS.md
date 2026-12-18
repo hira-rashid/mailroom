@@ -209,15 +209,30 @@ A **module** is a ready-made toolbox. `import` brings one in.
 import sys                  # tools for talking to the command line
 ```
 
-- `sys.argv` is the **list of words you typed** to run the program.
-  - `sys.argv[0]` is the script's name.
-  - `sys.argv[1]` is the first word after it (e.g. `subscribers`).
+- `sys.argv` is the **list of words you typed** on the command line, so the
+  program can "hear" what you asked it to do.
+  - `sys.argv[0]` is always the script's own name.
+  - `sys.argv[1]` is the first word you added after it (e.g. `subscribers`).
 - `len(...)` tells you **how many** items are in a list.
 
+What `sys.argv` looks like for different commands:
+
+| What you type | `sys.argv` becomes | `len(sys.argv)` |
+|---------------|--------------------|-----------------|
+| `mailroom.py` | `["mailroom.py"]` | 1 |
+| `mailroom.py subscribers` | `["mailroom.py", "subscribers"]` | 2 |
+| `mailroom.py hello world` | `["mailroom.py", "hello", "world"]` | 3 |
+
+Mailroom uses this on line 24:
+
 ```python
-# for:  uv run mailroom.py subscribers
-# sys.argv is ["mailroom.py", "subscribers"], and len(sys.argv) is 2
+if len(sys.argv) > 1 and sys.argv[1] == "subscribers":
 ```
+
+Plain English: *"If you typed at least one word after the filename, AND that word
+is `subscribers`, then run the counts."* The `len(sys.argv) > 1` check comes first
+on purpose — it stops the program from crashing by asking for `sys.argv[1]` when
+you only typed the filename (so position `[1]` doesn't exist yet).
 
 ---
 
