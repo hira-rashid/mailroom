@@ -24,7 +24,10 @@ def count_group(group):
 if len(sys.argv) > 1 and sys.argv[1] == "subscribers":
     if len(sys.argv) > 2:
         group = sys.argv[2]
-        print(group + ": " + str(count_group(group)))
+        if group in ["tea-curious", "gift-buyers", "daily-drinkers"]:
+            print(group + ": " + str(count_group(group)))
+        else:
+            print("No such group: " + group)
     else:
         print("Total subscribers: " + str(count_all()))
         print("tea-curious: " + str(count_group("tea-curious")))

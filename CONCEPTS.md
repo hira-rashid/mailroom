@@ -65,6 +65,17 @@ Checks whether a smaller string appears inside a bigger one. Gives `True` or `Fa
 "@" in "first_name,last_name" # -> False  (the header has no @)
 ```
 
+`in` also works on a **list** — "is this value one of the items?":
+
+```python
+group = "gift-buyers"
+group in ["tea-curious", "gift-buyers", "daily-drinkers"]   # -> True
+"coffee-people" in ["tea-curious", "gift-buyers", "daily-drinkers"]  # -> False
+```
+
+Mailroom uses this to spot a typed group that isn't real and print
+`No such group: ...` instead of a misleading count of 0.
+
 ### `+` — glue strings together
 Joins two strings into one.
 
