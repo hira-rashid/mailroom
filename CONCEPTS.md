@@ -277,4 +277,50 @@ That header line is why a file with 25 lines holds only 24 subscribers.
 
 ---
 
+## 14. Dictionaries
+
+A **dictionary** stores pairs of `key -> value`. Think of a labelled set of
+boxes: the **key** is the label, the **value** is what's in the box. We use one
+to hold each group's running count.
+
+```python
+counts = {"tea-curious": 0, "gift-buyers": 0, "daily-drinkers": 0}
+#           key            value   key         value   ...
+```
+
+Things we do with a dictionary:
+
+- **Look up a value by its key** with `[ ]` (like a list, but the label is a word,
+  not a number):
+
+  ```python
+  counts["gift-buyers"]        # -> the count stored under "gift-buyers"
+  ```
+
+- **Update a value** — read it, change it, store it back:
+
+  ```python
+  counts[group] = counts[group] + 1   # add one to that group's count
+  ```
+
+- **Check if a key exists** with `in` (checks the keys, not the values):
+
+  ```python
+  "gift-buyers" in counts      # -> True
+  "coffee-people" in counts    # -> False  (used to catch typos)
+  ```
+
+- **Loop over it** — a `for` over a dictionary gives you its **keys**:
+
+  ```python
+  for group in counts:
+      print(group + ": " + str(counts[group]))
+  ```
+
+Why it helped Mailroom: the three real group names now live in **one place**
+(the dictionary), instead of being retyped in the validity check and the print
+lines. Add a fourth group later, and you only change that one dictionary.
+
+---
+
 *More concepts get added here as we build Mailroom further.*
