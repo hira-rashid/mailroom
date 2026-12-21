@@ -323,4 +323,37 @@ lines. Add a fourth group later, and you only change that one dictionary.
 
 ---
 
+## 15. Dates
+
+A date read from a file is just **text** at first (e.g. `"2026-09-14"`). To compare
+dates safely, turn that text into a real **date** value.
+
+```python
+from datetime import date            # borrow Python's built-in date tool
+
+since = date.fromisoformat("2026-10-01")   # text -> a real date
+```
+
+Once they're real dates, you compare them like numbers on a timeline — **earlier
+dates are "smaller"**:
+
+```python
+date.fromisoformat("2026-09-14") >= since   # -> False  (Sept is before Oct)
+date.fromisoformat("2026-10-02") >= since   # -> True   (Oct 2 is after Oct 1)
+```
+
+So `joined >= since` means "joined **on or after** the cutoff." Mailroom uses this
+for `mailroom.py since 2026-10-01`, which counts subscribers who joined on or after
+that day.
+
+**Two traps worth remembering (from lesson 13.9):**
+
+1. **Direction is easy to flip.** "Since Oct 1" keeps Oct and later, and drops
+   September — not the other way around.
+2. **Avoid "today" in testable code.** Code using today's date gives a different
+   answer every day (and can differ by computer/timezone). We pass the date in as
+   an argument instead, so the result is fixed and `checks.py` can rely on it.
+
+---
+
 *More concepts get added here as we build Mailroom further.*

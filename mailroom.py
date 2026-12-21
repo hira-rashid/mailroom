@@ -1,4 +1,5 @@
 import sys
+from datetime import date
 
 
 def count_all():
@@ -32,6 +33,19 @@ def count_by_group():
     return counts
 
 
+def count_joined_since(since_text):
+    since = date.fromisoformat(since_text)
+    count = 0
+    with open("data/subscribers.csv") as file:
+        for line in file:
+            if "@" in line:
+                joined_text = line.split(",")[4]
+                joined = date.fromisoformat(joined_text)
+                if joined >= since:
+                    count = count + 1
+    return count
+
+
 if len(sys.argv) > 1 and sys.argv[1] == "subscribers":
     counts = count_by_group()
     if len(sys.argv) > 2:
@@ -44,3 +58,7 @@ if len(sys.argv) > 1 and sys.argv[1] == "subscribers":
         print("Total subscribers: " + str(count_all()))
         for group in counts:
             print(group + ": " + str(counts[group]))
+
+if len(sys.argv) > 1 and sys.argv[1] == "since":
+    since_text = sys.argv[2]
+    print("Joined since " + since_text + ": " + str(count_joined_since(since_text)))
